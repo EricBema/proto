@@ -1,31 +1,172 @@
+/* ---------- Reset ---------- */
 * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 1rem = 16px at 1440px wide. On smaller screens the whole
+   design scales down. Phone layout comes later. */
+html {
+  font-size: clamp(8px, 1.111vw, 16px);
 }
 
 body {
-    padding: 3rem;
-    font-size: 16px;
-    height: 100vh;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(to top, #0b1116 , #354b6023), url(/images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp);
+  /* background: url(/images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp); */
+
+  color: #FFFFFF;
+  font-family: "Montserrat", sans-serif;
+  min-height: 100vh;
+  padding-bottom: 3rem;
 }
 
-h1 {
-    font-size: 3rem;
-    margin-bottom: 2rem;
-    text-align: center;
-}
-h2 {
-    font-size: 2rem;
-    text-align: center;
-}
-
-#link-list a {
-    color: black;
-    text-decoration: none;
+/* ---------- Header ---------- */
+.header {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.9375rem 5.28rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-#link-list a:hover {
-    color: red;
+.logo {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.links a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 400;
+  transition: opacity 0.2s;
+}
+
+.links a:hover {
+  opacity: 0.6;
+}
+
+/* ---------- LOG OUT button ---------- */
+.log-out {
+  width: 6.25rem;
+  height: 2.5rem;
+  border-radius: 2.5rem;
+  background: #FFFFFF;
+  color: #000000;
+  border: none;
+  box-shadow: 0 0 2.5rem 0.125rem rgba(255, 255, 255, 0.25);
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.log-out:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 2.5rem 0.25rem rgba(255, 255, 255, 0.4);
+}
+
+.log-out:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero card ---------- */
+.hero {
+  position: relative;
+  width: 66.5rem;
+  height: 39.93rem;
+  margin: 1.8125rem auto 0;
+  border-radius: 1rem;
+
+  background: rgba(255, 255, 255, 0.10);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.20),
+    0 1.5rem 3rem rgba(16, 24, 32, 0.18);
+  backdrop-filter: blur(1rem) saturate(125%);
+  -webkit-backdrop-filter: blur(1rem) saturate(125%);
+
+  overflow: hidden;            /* clips the images to the card */
+  display: grid;
+  place-items: center;         /* centers the big name */
+}
+
+/* ---------- Images (positions come from the export) ---------- */
+.img {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.img-1 {
+  left: -10.5625rem;
+  top: -7.125rem;
+  width: 81.375rem;
+  height: 55rem;
+ 
+  opacity: 0.15;
+  /* background-image: url("images/severina-seidl-a1DVG5xtsYE-unsplash\ \(1\).webp"); */
+}
+
+.img-2 {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.25;
+  /* background-image: url("images/mehdi-shafaei-74COUjg3AAU-unsplash.webp"); */
+}
+
+.img-3 {
+  left: 70.8125rem;
+  top: 24.0356rem;
+  width: 23rem;
+  height: 39.5rem;
+  border-radius: 0.625rem;
+  opacity: 0.2;
+  transform: rotate(90deg);
+  transform-origin: top left;
+  /* background-image: url("images/kate-kopteva-00WhXHKB_yM-unsplash.webp"); */
+}
+
+.img-4 {
+  left: -4.25rem;
+  top: -34.0656rem;
+  width: 28.45rem;
+  height: 44.92rem;
+  opacity: 0.25;
+  /* background-image: url("images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp"); */
+}
+
+/* ---------- Big name ---------- */
+.name {
+  position: relative;
+  z-index: 1;                  /* keeps the name above the images */
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 8rem;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+  color: #FFFFFF;
+  transform: rotate(-0.18deg);
+}
+
+/* ---------- Tagline ---------- */
+.tagline {
+  margin-top: 1.75rem;
+  text-align: center;
+  color: #BDBDBD;
+  font-size: 1.25rem;
+  font-weight: 400;
 }
