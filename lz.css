@@ -14,7 +14,7 @@ html {
 }
 
 body {
-  background: linear-gradient(to top, #0b1116 , #354b6023), url(/images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp);
+  background: linear-gradient(to top, #0b1116 , #354b6023), url(./images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp);
   /* background: url(/images/eugene-golovesov-hSIUh6UBSm8-unsplash.webp); */
 
   color: #FFFFFF;
